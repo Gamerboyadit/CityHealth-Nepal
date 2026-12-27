@@ -11,7 +11,7 @@ Firebase-backed multi-hospital patient access platform starter. The first verifi
    - name (string): Lumbini Provincial Hospital
    - address (string): Butwal, Rupandehi, Lumbini Province, Nepal
    - participationStatus (string): information_only
-   - officialUrl (string): https://lphospital.lumbini.gov.np/en/
+   - officialUrl (string): (hospital's official website)
 6. Confirm config.js matches Firebase Console → Project settings → Your apps.
 
 ## Deploy Firebase Hosting
@@ -33,12 +33,13 @@ After deployment, the site should be available at:
 - complaints/{autoId}: non-emergency service reports.
 - appointments/{autoId}: appointment requests.
 - facilities/{facilityId}: verified facility directory entries.
+- `vaccinations.html`: educational vaccine and medicine information, including sample reminders dated 28 December 2026.
 
 ## Verified information
-Lumbini Provincial Hospital: https://lphospital.lumbini.gov.np/en/
+Lumbini Provincial Hospital: (hospital's official website)
 Administration 071-532248; 24-hour help centre 071-535201; Emergency 071-534010; lzhospital@gmail.com.
-Hospital profile: https://lphospital.lumbini.gov.np/en/pages/aboutus
-Official suggestions/complaints: https://lphospital.lumbini.gov.np/en/message
+Hospital profile: (hospital's published profile)
+Official suggestions/complaints: (hospital's published contact page)
 
 Government resources:
 - National Health Facility Registry: https://nhfr.mohp.gov.np/search
