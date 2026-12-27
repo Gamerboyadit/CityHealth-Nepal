@@ -67,3 +67,31 @@ input:focus,select:focus,textarea:focus{border-color:#6b4bff!important;box-shado
 html::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:#fff url("splash.svg") center/280px no-repeat;animation:splash .4s ease .9s forwards}
 @keyframes splash{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html::after{display:none}}
+/* Delete button on requests */
+.req-del{border:1px solid #f2c4c4;background:#fff1f1;color:#b4132f;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;height:max-content;flex-shrink:0}
+.req-del:hover{background:#b4132f;color:#fff}.req-del:disabled{opacity:.5}
+.recent-line{align-items:center;gap:10px}.recent-line b{margin-right:auto;text-align:left}.request-row>div{margin-right:auto}
+/* A different entrance for each page; starts as the logo screen fades */
+.main-area{overflow-x:clip}
+.page-content,.auth-card{animation:var(--enter,rise) .7s cubic-bezier(.2,.8,.2,1) .9s backwards}
+[data-page=register]{--enter:from-right}
+[data-page=problem]{--enter:from-left}
+[data-page=appointments]{--enter:from-right}
+[data-page=facilities]{--enter:zoom-in}
+[data-page=doctors]{--enter:flip}
+[data-page=services]{--enter:from-top}
+[data-page=vaccinations]{--enter:pop}
+[data-page=reminders]{--enter:swing}
+[data-page=programmes]{--enter:wipe}
+[data-page=complaints]{--enter:tilt}
+[data-page=profile]{--enter:focus-in}
+@keyframes from-left{from{opacity:0;transform:translateX(-60px)}}
+@keyframes from-right{from{opacity:0;transform:translateX(60px)}}
+@keyframes from-top{from{opacity:0;transform:translateY(-50px)}}
+@keyframes zoom-in{from{opacity:0;transform:scale(.85)}}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(25deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}70%{opacity:1;transform:scale(1.03)}}
+@keyframes swing{from{opacity:0;transform:perspective(900px) rotateX(-25deg)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes tilt{from{opacity:0;transform:translateY(40px) rotate(3deg)}}
+@keyframes focus-in{from{opacity:0;filter:blur(14px)}}

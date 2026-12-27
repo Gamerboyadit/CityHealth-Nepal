@@ -14,9 +14,19 @@ service cloud.firestore {
     && request.resource.data.description.size() >= 10
     && request.resource.data.description.size() <= 2000;
    allow read: if request.auth != null && resource.data.patientId == request.auth.uid;
-   allow update, delete: if false;
+   allow update: if false;
+   allow delete: if request.auth != null && resource.data.patientId == request.auth.uid;
   }
-  match /medicineReminders/{reminderId} {\n   allow create: if request.auth != null\n    && request.resource.data.patientId == request.auth.uid\n    && request.resource.data.medicine is string\n    && request.resource.data.date is string\n    && request.resource.data.time is string;\n   allow read, delete: if request.auth != null && resource.data.patientId == request.auth.uid;\n   allow update: if request.auth != null && resource.data.patientId == request.auth.uid && request.resource.data.patientId == request.auth.uid;\n  }\n  match /healthProgrammes/{programmeId} {
+  match /medicineReminders/{reminderId} {
+   allow create: if request.auth != null
+    && request.resource.data.patientId == request.auth.uid
+    && request.resource.data.medicine is string
+    && request.resource.data.date is string
+    && request.resource.data.time is string;
+   allow read, delete: if request.auth != null && resource.data.patientId == request.auth.uid;
+   allow update: if request.auth != null && resource.data.patientId == request.auth.uid && request.resource.data.patientId == request.auth.uid;
+  }
+  match /healthProgrammes/{programmeId} {
    function isAdmin() { return request.auth != null && request.auth.token.admin == true; }
    allow read: if resource.data.status == "published" || isAdmin();
    allow create: if isAdmin()
