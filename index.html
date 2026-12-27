@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CityHealth Nepal - a digital hospital service portal demo">
+  <title>CityHealth Nepal | Hospital Digital Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✚</span><span>CityHealth <b>Nepal</b><small>Hospital Digital Portal</small></span></a>
+    <nav><a href="#services" data-en="Services" data-ne="सेवाहरू">Services</a><a href="#doctors" data-en="Doctors" data-ne="डाक्टरहरू">Doctors</a><a href="#appointments" data-en="Appointments" data-ne="अपोइन्टमेन्ट">Appointments</a></nav>
+    <div class="top-actions"><button id="languageBtn" class="btn btn-light">नेपाली</button><button class="btn btn-primary" id="loginBtn">Patient Login</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">CARE THAT CONNECTS</span>
+        <h1 data-en="Healthcare, made simpler." data-ne="स्वास्थ्य सेवा अब अझ सरल।">Healthcare, made simpler.</h1>
+        <p data-en="Book appointments, find doctors, check your queue and access hospital services from one place." data-ne="एकै ठाउँबाट अपोइन्टमेन्ट लिनुहोस्, डाक्टर खोज्नुहोस् र अस्पतालका सेवाहरू प्रयोग गर्नुहोस्।">Book appointments, find doctors, check your queue and access hospital services from one place.</p>
+        <div class="hero-actions"><a class="btn btn-white" href="#appointments">Book an appointment <span>→</span></a><a class="text-link" href="#services">Explore services</a></div>
+        <div class="trust-row"><span>✓ Patient-focused</span><span>✓ Easy to use</span><span>✓ Mobile friendly</span></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-top"><span class="live-dot"></span> SERVICE OVERVIEW <span class="demo-tag">DEMO</span></div>
+        <div class="stat-grid">
+          <div class="stat"><strong>12</strong><small>Doctors listed</small></div>
+          <div class="stat"><strong>08</strong><small>Departments</small></div>
+          <div class="stat"><strong>24/7</strong><small>Emergency info</small></div>
+          <div class="stat"><strong>01</strong><small>Patient portal</small></div>
+        </div>
+        <div class="next-visit"><div class="calendar-icon">▦</div><div><b>Your care, in one place</b><small>Appointments · Reports · Support</small></div><span>↗</span></div>
+      </div>
+    </section>
+
+    <section class="notice"><span>ⓘ</span><p><b>Hackathon demonstration:</b> This website uses sample data. It is not connected to a real hospital, doctor, ambulance, payment provider or medical-record system.</p></section>
+
+    <section id="services" class="section">
+      <div class="section-heading"><div><span class="eyebrow">DIGITAL ACCESS</span><h2>Hospital services</h2><p>Common patient services, organized in one convenient portal.</p></div><span class="section-count">08 SERVICES</span></div>
+      <div class="service-grid">
+        <a class="service-card" href="#appointments"><span class="service-icon blue">▦</span><b>Appointments</b><small>Request a doctor visit</small><span class="card-arrow">↗</span></a>
+        <a class="service-card" href="#doctors"><span class="service-icon teal">⚕</span><b>Find a doctor</b><small>Browse departments and doctors</small><span class="card-arrow">↗</span></a>
+        <a class="service-card" href="#queue"><span class="service-icon purple">⌁</span><b>Queue status</b><small>View a sample token queue</small><span class="card-arrow">↗</span></a>
+        <a class="service-card" href="#reports"><span class="service-icon orange">▤</span><b>Lab reports</b><small>Demo report access</small><span class="card-arrow">↗</span></a>
+        <a class="service-card" href="#pharmacy"><span class="service-icon pink">✚</span><b>Pharmacy info</b><small>Browse sample medicine information</small><span class="card-arrow">↗</span></a>
+        <a class="service-card" href="#beds"><span class="service-icon green">▥</span><b>Bed availability</b><small>Illustrative bed status</small><span class="card-arrow">↗</span></a>
+        <a class="service-card" href="#complaints"><span class="service-icon yellow">✉</span><b>Feedback & complaints</b><small>Send service feedback</small><span class="card-arrow">↗</span></a>
+        <a class="service-card" href="#emergency"><span class="service-icon red">＋</span><b>Emergency information</b><small>Hospital contact information</small><span class="card-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section id="appointments" class="section split-section">
+      <div><span class="eyebrow">SAVE TIME</span><h2>Request an appointment</h2><p>Choose a department and preferred date. This demo saves requests in your browser only; it does not book a real hospital appointment.</p>
+      <ul class="check-list"><li>Simple appointment request</li><li>Choose your preferred department</li><li>Receive an on-screen demo confirmation</li></ul></div>
+      <form id="appointmentForm" class="panel">
+        <h3>Appointment request</h3>
+        <label>Patient name<input name="name" required placeholder="Enter your name"></label>
+        <label>Phone number<input name="phone" required inputmode="tel" placeholder="98XXXXXXXX"></label>
+        <label>Department<select name="department" required><option value="">Select department</option><option>General Medicine</option><option>Paediatrics</option><option>Gynaecology</option><option>Orthopaedics</option><option>Dermatology</option><option>ENT</option><option>Dental</option><option>Cardiology</option></select></label>
+        <label>Preferred date<input name="date" type="date" required></label>
+        <button class="btn btn-primary full" type="submit">Submit demo request →</button>
+        <p class="form-note">Do not enter sensitive or real medical information.</p><div id="appointmentMessage" class="form-message" role="status"></div>
+      </form>
+    </section>
+
+    <section id="doctors" class="section">
+      <div class="section-heading"><div><span class="eyebrow">OUR DIRECTORY</span><h2>Find a doctor</h2><p>Sample doctor directory for the hackathon prototype.</p></div></div>
+      <div class="filter-row"><input id="doctorSearch" placeholder="Search doctor or specialty..." aria-label="Search doctors"><select id="departmentFilter" aria-label="Filter by department"><option value="">All departments</option><option>General Medicine</option><option>Paediatrics</option><option>Gynaecology</option><option>Orthopaedics</option><option>Dermatology</option><option>ENT</option><option>Dental</option><option>Cardiology</option></select></div>
+      <div id="doctorGrid" class="doctor-grid"></div>
+    </section>
+
+    <section id="queue" class="section soft-section">
+      <div class="section-heading"><div><span class="eyebrow">LESS UNCERTAINTY</span><h2>Digital queue demo</h2><p>Illustrative token information only. Not connected to a live OPD queue.</p></div></div>
+      <div class="queue-panel"><div><small>DEMO TOKEN</small><strong id="tokenNumber">A-024</strong><span>General Medicine</span></div><div class="queue-divider"></div><div><small>NOW SERVING</small><strong>A-019</strong><span>5 tokens before yours</span></div><div class="queue-status"><span class="live-dot"></span> Sample status</div></div>
+    </section>
+
+    <section id="reports" class="section split-section compact">
+      <div><span class="eyebrow">PATIENT ACCESS</span><h2>Laboratory reports</h2><p>A future secure portal can let verified patients access released reports. This prototype shows only a fictional example and does not contain actual test results.</p></div>
+      <div class="panel report-panel"><div class="report-icon">▤</div><div><b>Sample report record</b><small>Demo patient · CBC · Example only</small></div><span class="status-pill">Illustrative</span><p class="full-width muted">Real reports must only be available after secure identity verification and authorization.</p><button class="btn btn-light full" id="reportInfoBtn">View demo information</button><div id="reportInfo" class="form-message"></div></div>
+    </section>
+
+    <section id="pharmacy" class="section soft-section">
+      <div class="section-heading"><div><span class="eyebrow">PHARMACY INFORMATION</span><h2>Pharmacy services</h2><p>Sample information about how a digital pharmacy service could work.</p></div></div>
+      <div class="info-grid"><div class="info-card"><b>Medicine availability</b><p>Patients could check stock information confirmed by the hospital pharmacy.</p></div><div class="info-card"><b>Prescription requests</b><p>Authorized staff could review valid prescriptions and refill requests.</p></div><div class="info-card"><b>Collection updates</b><p>Patients could receive updates when an approved order is ready for collection.</p></div></div>
+    </section>
+
+    <section id="beds" class="section">
+      <div class="section-heading"><div><span class="eyebrow">HOSPITAL CAPACITY</span><h2>Bed availability demo</h2><p>Illustrative status; actual availability must come from hospital staff or systems.</p></div></div>
+      <div class="bed-grid"><div class="bed-card"><span>General ward</span><b>Sample status</b><small>Contact hospital to confirm</small></div><div class="bed-card"><span>Maternity ward</span><b>Sample status</b><small>Contact hospital to confirm</small></div><div class="bed-card"><span>Paediatric ward</span><b>Sample status</b><small>Contact hospital to confirm</small></div><div class="bed-card"><span>ICU</span><b>Sample status</b><small>Contact hospital to confirm</small></div></div>
+    </section>
+
+    <section id="complaints" class="section split-section">
+      <div><span class="eyebrow">YOUR VOICE MATTERS</span><h2>Feedback & complaints</h2><p>Give patients a clear channel to share service feedback. A real deployment needs a monitored hospital support team and a secure case-management backend.</p></div>
+      <form id="feedbackForm" class="panel"><h3>Share feedback</h3><label>Category<select name="category"><option>Service feedback</option><option>Appointment issue</option><option>Billing question</option><option>Facility concern</option><option>Other</option></select></label><label>Your message<textarea name="message" required rows="4" placeholder="Describe the service issue (no medical details)"></textarea></label><button class="btn btn-primary full">Submit demo feedback →</button><div id="feedbackMessage" class="form-message" role="status"></div></form>
+    </section>
+
+    <section id="emergency" class="emergency-band"><div><span class="eyebrow">URGENT CARE</span><h2>Need emergency help?</h2><p>This demonstration is not an emergency response service. For urgent medical help, contact your local emergency service or go to the nearest emergency department.</p></div><div class="emergency-number">Use verified local<br>emergency contacts</div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✚</span><span>CityHealth <b>Nepal</b><small>Hackathon prototype</small></span></a><p>© <span id="year"></span> CityHealth Nepal · Demonstration project</p><p class="footer-note">Not a real hospital service. No real patient data should be entered.</p></footer>
+
+  <dialog id="loginDialog" class="login-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><span class="eyebrow">DEMO ACCESS</span><h2>Welcome to CityHealth</h2><p>Choose a demonstration view. Authentication is not enabled in this static prototype.</p><div class="role-options"><button class="role-option" data-role="Patient">Patient portal <span>→</span></button><button class="role-option" data-role="Doctor">Doctor portal <span>→</span></button><button class="role-option" data-role="Admin">Hospital admin <span>→</span></button></div><p id="roleMessage" class="form-message"></p></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
