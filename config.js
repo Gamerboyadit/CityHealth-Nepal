@@ -1,7 +1,3 @@
-/* Configure a Supabase project before deploying.
-   Create a project at https://supabase.com, then paste its Project URL and anon/public key.
-   Never put a service_role key in browser code. */
-window.CITYHEALTH_CONFIG = {
-  SUPABASE_URL: "YOUR_SUPABASE_PROJECT_URL",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
-};
+/* Public Firebase web configuration. Never place Admin SDK credentials here. */
+window.CITYHEALTH_FIREBASE_CONFIG={apiKey:"AIzaSyCh2hV-qa1HKCjLiqH6TV4_jfN-AohxwA4",authDomain:"cityhealth-nepal.firebaseapp.com",projectId:"cityhealth-nepal",storageBucket:"cityhealth-nepal.firebasestorage.app",messagingSenderId:"898893224266",appId:"1:898893224266:web:6c4f1d31b0a13dcc6f49b3",measurementId:"G-EJG65SEP66"};
+try{if(window.firebase&&!firebase.apps.length){firebase.initializeApp(window.CITYHEALTH_FIREBASE_CONFIG);window.CITYHEALTH_FIREBASE_READY=true;}}catch(e){console.error("Firebase initialization failed:",e);window.CITYHEALTH_FIREBASE_READY=false;}
