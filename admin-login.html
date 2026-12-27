@@ -1,0 +1,88 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login | CityHealth Nepal</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="auth-body">
+
+<main class="auth-wrap">
+<section class="auth-brand">
+<a class="logo" href="index.html">
+<span class="logo-mark">✚</span>
+<span>CityHealth <b>Nepal</b>
+<small>Administration Portal</small></span>
+</a>
+<div class="auth-intro">
+<span class="kicker">SECURE ADMINISTRATION</span>
+<h1>Welcome, Administrator.</h1>
+<p>Manage healthcare services and citizen requests securely.</p>
+</div>
+</section>
+
+<section class="auth-panel">
+<div class="auth-card">
+<span class="kicker">ADMIN ACCESS</span>
+<h2>Admin Sign In</h2>
+<p class="muted">Authorized administrators only.</p>
+
+<form id="adminLogin">
+<label>Email address
+<input type="email" id="email" required>
+</label>
+
+<label>Password
+<input type="password" id="password" required>
+</label>
+
+<button class="btn primary wide" type="submit">
+Sign in →
+</button>
+
+<div class="form-status" id="status" role="status"></div>
+</form>
+
+<a href="index.html">← Back to Patient Portal</a>
+</div>
+</section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="config.js"></script>
+
+<script>
+const auth = firebase.auth();
+
+document.getElementById("adminLogin")
+.addEventListener("submit", async (e) => {
+ e.preventDefault();
+
+ const status = document.getElementById("status");
+ status.textContent = "Verifying access...";
+
+ try {
+  const result = await auth.signInWithEmailAndPassword(
+   document.getElementById("email").value,
+   document.getElementById("password").value
+  );
+
+  const token = await result.user.getIdTokenResult(true);
+
+  if (token.claims.admin !== true) {
+   await auth.signOut();
+   throw new Error("Unauthorized administrator account.");
+  }
+
+  location.href = "admin.html";
+
+ } catch(error) {
+  status.textContent = error.message;
+ }
+});
+</script>
+</body>
+</html>
