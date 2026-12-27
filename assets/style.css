@@ -76,6 +76,16 @@ input:focus,select:focus,textarea:focus{border-color:#6b4bff!important;box-shado
 @keyframes spin3d{from{transform:rotateX(-20deg) rotateY(0) scale(.4)}to{transform:rotateX(0) rotateY(720deg) scale(1)}}
 @keyframes orbit{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
 @keyframes intro-out{to{opacity:0;visibility:hidden}}
+/* After the first page in a tab: a quicker flat logo that slides */
+.seen .intro3d{background:linear-gradient(120deg,#1d5cff,#7b3ff2 55%,#d6247a);animation:slide-away .45s ease-in .9s forwards}
+.seen .ring,.seen .cube img:not(:last-child){display:none}
+.seen .cube{transform-style:flat;animation:slide-in-left .55s cubic-bezier(.2,.8,.2,1) both}
+.seen .cube img:last-child{transform:none;border-radius:28px;box-shadow:0 0 0 4px #fff}
+.seen .intro3d b{animation:slide-in-right .55s cubic-bezier(.2,.8,.2,1) .1s both}
+.seen .page-content,.seen .auth-card{animation-delay:1.05s}
+@keyframes slide-in-left{from{opacity:0;transform:translateX(-60vw) rotate(-180deg)}}
+@keyframes slide-in-right{from{opacity:0;transform:translateX(60vw)}}
+@keyframes slide-away{to{transform:translateY(-100%);visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.intro3d{display:none}}
 /* Delete button on requests */
 .req-del{border:1px solid #f2c4c4;background:#fff1f1;color:#b4132f;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;height:max-content;flex-shrink:0}
