@@ -1,9 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
+  function isAdmin() { return request.auth != null && request.auth.token.admin == true; }
   match /facilities/{facilityId} { allow read: if true; allow write: if false; }
   match /patients/{userId} {
-   allow read, create, update: if request.auth != null && request.auth.uid == userId;
+   allow create, update: if request.auth != null && request.auth.uid == userId;
+   allow read: if (request.auth != null && request.auth.uid == userId) || isAdmin();
    allow delete: if false;
   }
   match /complaints/{complaintId} {
@@ -13,8 +15,10 @@ service cloud.firestore {
     && request.resource.data.description is string
     && request.resource.data.description.size() >= 10
     && request.resource.data.description.size() <= 2000;
-   allow read: if request.auth != null && resource.data.patientId == request.auth.uid;
-   allow update: if false;
+   allow read: if (request.auth != null && resource.data.patientId == request.auth.uid) || isAdmin();
+   allow update: if isAdmin()
+    && request.resource.data.patientId == resource.data.patientId
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status","updatedAt","reviewedBy"]);
    allow delete: if request.auth != null && resource.data.patientId == request.auth.uid;
   }
   match /medicineReminders/{reminderId} {
@@ -27,7 +31,6 @@ service cloud.firestore {
    allow update: if request.auth != null && resource.data.patientId == request.auth.uid && request.resource.data.patientId == request.auth.uid;
   }
   match /healthProgrammes/{programmeId} {
-   function isAdmin() { return request.auth != null && request.auth.token.admin == true; }
    allow read: if resource.data.status == "published" || isAdmin();
    allow create: if isAdmin()
     && request.resource.data.status == "published"
@@ -44,8 +47,11 @@ service cloud.firestore {
     && request.resource.data.status == "requested"
     && request.resource.data.department is string
     && request.resource.data.preferredDate is string;
-   allow read: if request.auth != null && resource.data.patientId == request.auth.uid;
-   allow update, delete: if false;
+   allow read: if (request.auth != null && resource.data.patientId == request.auth.uid) || isAdmin();
+   allow update: if isAdmin()
+    && request.resource.data.patientId == resource.data.patientId
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status","updatedAt","reviewedBy"]);
+   allow delete: if false;
   }
  }
 }
