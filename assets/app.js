@@ -1,90 +1,13 @@
-(() => {
- const cfg=window.CITYHEALTH_CONFIG||{};
- const configured=cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && !cfg.SUPABASE_URL.includes("YOUR_") && !cfg.SUPABASE_ANON_KEY.includes("YOUR_");
- const client=(configured&&window.supabase)?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
- const $=s=>document.querySelector(s);
- const setStatus=(el,msg,bad=false)=>{if(el){el.textContent=msg;el.className="form-status "+(bad?"error":"success");}};
- const configMessage="Backend setup required: add your Supabase project URL and anon key in config.js. Authentication and data submission are disabled until configured.";
- async function requireUser(){
-   if(!client){location.replace("index.html?setup=required");return null;}
-   const {data:{session}}=await client.auth.getSession();
-   if(!session){location.replace("index.html");return null;}
-   const {data:user}=await client.auth.getUser();
-   const name=user?.user_metadata?.full_name||user?.email||"Patient";
-   if($("#userName"))$("#userName").textContent=name.split(" ")[0];
-   if($("#userInitials"))$("#userInitials").textContent=name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
-   if($("#welcomeTitle"))$("#welcomeTitle").textContent=`Welcome, ${name.split(" ")[0]}`;
-   return user;
- }
- async function login(){
-  const f=$("#loginForm");if(!f)return;
-  f.addEventListener("submit",async e=>{e.preventDefault();if(!client){setStatus($("#loginStatus"),configMessage,true);return;}
-   const d=Object.fromEntries(new FormData(f));const {error}=await client.auth.signInWithPassword({email:d.email,password:d.password});
-   if(error)setStatus($("#loginStatus"),error.message,true);else location.href="dashboard.html";
-  });
- }
- async function register(){
-  const f=$("#registerForm");if(!f)return;
-  f.addEventListener("submit",async e=>{e.preventDefault();if(!client){setStatus($("#registerStatus"),configMessage,true);return;}
-   const d=Object.fromEntries(new FormData(f));const {data,error}=await client.auth.signUp({email:d.email,password:d.password,options:{data:{full_name:d.full_name,phone:d.phone||""},emailRedirectTo:location.origin+location.pathname.replace("register.html","index.html")}});
-   if(error)setStatus($("#registerStatus"),error.message,true);else setStatus($("#registerStatus"),"Account created. Check your email for a verification link before signing in.");
-  });
- }
- async function bindLogout(){const b=$("#logoutBtn");if(b)b.addEventListener("click",async()=>{if(client)await client.auth.signOut();location.href="index.html";});}
- async function submitTable(formId,statusId,table,mapper){
-  const f=$(formId);if(!f)return;
-  f.addEventListener("submit",async e=>{e.preventDefault();if(!client){setStatus($(statusId),configMessage,true);return;}
-   const user=await requireUser();if(!user)return;
-   const row=mapper(Object.fromEntries(new FormData(f)),user);
-   const {data,error}=await client.from(table).insert(row).select("id").single();
-   if(error)setStatus($(statusId),error.message,true);else{setStatus($(statusId),`Submitted successfully. Reference: ${data.id}. Keep this reference for follow-up.`);f.reset();}
-  });
- }
- async function profile(){
-  const f=$("#profileForm");if(!f)return;const user=await requireUser();if(!user)return;
-  const {data}=await client.from("profiles").select("full_name,phone").eq("id",user.id).maybeSingle();
-  f.elements.full_name.value=data?.full_name||user.user_metadata?.full_name||"";
-  f.elements.email.value=user.email||"";f.elements.phone.value=data?.phone||user.user_metadata?.phone||"";
-  f.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const {error}=await client.from("profiles").upsert({id:user.id,full_name:d.full_name,phone:d.phone},{onConflict:"id"});setStatus($("#profileStatus"),error?error.message:"Profile updated.",!!error);});
- }
- async function loadComplaints(){
-  const el=$("#complaintsList");if(!el)return;if(!client){el.textContent=configMessage;return;}
-  const user=await requireUser();if(!user)return;
-  const {data,error}=await client.from("complaints").select("id,category,description,status,created_at").order("created_at",{ascending:false});
-  if(error){el.textContent=error.message;return;}if(!data?.length){el.textContent="You have not submitted any reports yet.";return;}
-  el.innerHTML=data.map(x=>`<article class="request-row"><div><b>${escapeHtml(x.category)}</b><small>${new Date(x.created_at).toLocaleString()}</small><p>${escapeHtml(x.description)}</p></div><span class="status-chip">${escapeHtml(x.status||"submitted")}</span></article>`).join("");
- }
- function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
- async function loadRecent(){
-  const el=$("#recentRequests");if(!el||!client)return;const user=await requireUser();if(!user)return;
-  const {data}=await client.from("complaints").select("category,status,created_at").order("created_at",{ascending:false}).limit(3);
-  if(data?.length)el.innerHTML=data.map(x=>`<div class="recent-line"><b>${escapeHtml(x.category)}</b><span>${escapeHtml(x.status)}</span></div>`).join("");
- }
- function dateLimits(){const d=$('input[name="preferred_date"]');if(d)d.min=new Date().toISOString().slice(0,10);}
- function initMenu(){const b=$("#menuBtn"),s=$("#sidebar");if(b&&s)b.addEventListener("click",()=>s.classList.toggle("open"));}
- async function loadFacilities(){
-  if(!client)return;
-  const selects=[...document.querySelectorAll("#facilitySelect, select[name='facility_id']")];
-  if(!selects.length)return;
-  const {data,error}=await client.from("facilities").select("id,name,address,participation_status").order("name");
-  if(error)return;
-  selects.forEach(sel=>{
-   const current=sel.value||"lph";
-   sel.innerHTML="";
-   (data||[]).forEach(f=>{
-    const opt=document.createElement("option");opt.value=f.id;
-    opt.textContent=f.name+(f.participation_status==="active"?"":" — information only");
-    sel.appendChild(opt);
-   });
-   if([...sel.options].some(o=>o.value===current))sel.value=current;
-  });
- }
- function init(){
-  login();register();initMenu();
-  if($("#logoutBtn")){requireUser();bindLogout();loadFacilities();}
-  submitTable("#problemForm","#problemStatus","complaints",(d,u)=>({patient_id:u.id,facility_id:d.facility_id||"lph",category:d.category,location:d.location||null,description:d.description,contact_preference:d.contact_preference||"Email"}));
-  submitTable("#appointmentForm","#appointmentStatus","appointments",(d,u)=>({patient_id:u.id,facility_id:d.facility_id||"lph",department:d.department,preferred_date:d.preferred_date,preferred_time:d.preferred_time||null,reason:d.reason||null,status:"requested"}));
-  if($("#profileForm"))profile();if($("#complaintsList"))loadComplaints();if($("#recentRequests"))loadRecent();dateLimits();
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-})();
+(()=>{const $=s=>document.querySelector(s),auth=window.firebase?.auth?firebase.auth():null,db=window.firebase?.firestore?firebase.firestore():null,ready=()=>!!(auth&&db&&window.CITYHEALTH_FIREBASE_READY),setup="Firebase is not configured. Check config.js and reload.",status=(e,m,b=false)=>{if(e){e.textContent=m;e.className="form-status "+(b?"error":"success");}},err=e=>({"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"No account found for this email.","auth/wrong-password":"Email or password is incorrect.","auth/email-already-in-use":"An account already exists with this email.","auth/weak-password":"Choose a stronger password (at least 8 characters).","auth/invalid-email":"Enter a valid email address.","auth/too-many-requests":"Too many attempts. Please wait and try again."}[e?.code]||e?.message||"Something went wrong. Please try again.");async function requireUser(){if(!ready()){location.replace("index.html?setup=required");return null;}const u=auth.currentUser;if(!u){location.replace("index.html");return null;}const n=u.displayName||u.email||"Patient";if($("#userName"))$("#userName").textContent=n.split(" ")[0];if($("#userInitials"))$("#userInitials").textContent=n.trim().split(/\\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();if($("#welcomeTitle"))$("#welcomeTitle").textContent="Welcome, "+n.split(" ")[0];return u;}
+function login(){const f=$("#loginForm");if(!f)return;if(!ready()){status($("#loginStatus"),setup,true);return;}if(auth.currentUser){location.replace("dashboard.html");return;}f.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=f.querySelector('button[type="submit"]');if(b)b.disabled=true;try{await auth.signInWithEmailAndPassword(d.email.trim(),d.password);location.href="dashboard.html";}catch(x){status($("#loginStatus"),err(x),true);}finally{if(b)b.disabled=false;}});}
+function register(){const f=$("#registerForm");if(!f)return;if(!ready()){status($("#registerStatus"),setup,true);return;}f.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=f.querySelector('button[type="submit"]');if(b)b.disabled=true;try{const c=await auth.createUserWithEmailAndPassword(d.email.trim(),d.password);await c.user.updateProfile({displayName:d.full_name.trim()});await db.collection("patients").doc(c.user.uid).set({fullName:d.full_name.trim(),email:c.user.email,phone:(d.phone||"").trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});try{await c.user.sendEmailVerification();}catch(_){}status($("#registerStatus"),"Account created. Check your email for a verification link, then sign in.");f.reset();await auth.signOut();}catch(x){status($("#registerStatus"),err(x),true);}finally{if(b)b.disabled=false;}});}
+function logout(){const b=$("#logoutBtn");if(b)b.addEventListener("click",async()=>{if(auth)await auth.signOut();location.href="index.html";});}
+function submit(id,sid,collection,map){const f=$(id);if(!f)return;f.addEventListener("submit",async e=>{e.preventDefault();if(!ready()){status($(sid),setup,true);return;}const u=await requireUser();if(!u)return;const b=f.querySelector('button[type="submit"]');if(b)b.disabled=true;try{const row=map(Object.fromEntries(new FormData(f)));row.patientId=u.uid;row.createdAt=firebase.firestore.FieldValue.serverTimestamp();row.updatedAt=firebase.firestore.FieldValue.serverTimestamp();const r=await db.collection(collection).add(row);status($(sid),"Submitted successfully. Reference: "+r.id+". Keep this reference for follow-up.");f.reset();dateLimits();}catch(x){status($(sid),err(x),true);}finally{if(b)b.disabled=false;}});}
+async function profile(){const f=$("#profileForm");if(!f)return;const u=await requireUser();if(!u)return;try{const s=await db.collection("patients").doc(u.uid).get(),d=s.exists?s.data():{};f.elements.full_name.value=d.fullName||u.displayName||"";f.elements.email.value=u.email||"";f.elements.phone.value=d.phone||"";}catch(x){status($("#profileStatus"),err(x),true);}f.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));try{await u.updateProfile({displayName:d.full_name.trim()});await db.collection("patients").doc(u.uid).set({fullName:d.full_name.trim(),phone:(d.phone||"").trim(),email:u.email,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});status($("#profileStatus"),"Profile updated.");}catch(x){status($("#profileStatus"),err(x),true);}});}
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}function dt(v){return v?(v.toDate?v.toDate():new Date(v)).toLocaleString():"Just now";}
+async function loadComplaints(){const el=$("#complaintsList");if(!el)return;if(!ready()){el.textContent=setup;return;}const u=await requireUser();if(!u)return;try{const s=await db.collection("complaints").where("patientId","==",u.uid).get(),a=s.docs.map(x=>x.data()).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));el.innerHTML=a.length?a.map(x=>'<article class="request-row"><div><b>'+esc(x.category)+'</b><small>'+esc(dt(x.createdAt))+'</small><p>'+esc(x.description)+'</p></div><span class="status-chip">'+esc(x.status||"submitted")+'</span></article>').join(""):"You have not submitted any reports yet.";}catch(x){el.textContent=err(x);}}
+async function loadRecent(){const el=$("#recentRequests");if(!el||!ready())return;const u=await requireUser();if(!u)return;try{const s=await db.collection("complaints").where("patientId","==",u.uid).get(),a=s.docs.map(x=>x.data()).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));el.innerHTML=a.length?a.slice(0,3).map(x=>'<div class="recent-line"><b>'+esc(x.category)+'</b><span>'+esc(x.status||"submitted")+'</span></div>').join(""):"No reports submitted yet.";}catch(x){el.textContent=err(x);}}
+function dateLimits(){const d=$('input[name="preferred_date"]');if(d)d.min=new Date().toISOString().slice(0,10);}function menu(){const b=$("#menuBtn"),s=$("#sidebar");if(b&&s)b.addEventListener("click",()=>s.classList.toggle("open"));}
+async function facilities(){if(!ready())return;const sels=[...document.querySelectorAll("#facilitySelect,select[name='facility_id']")];if(!sels.length)return;try{const s=await db.collection("facilities").get();if(s.empty)return;const a=s.docs.map(x=>({id:x.id,...x.data()}));sels.forEach(sel=>{const cur=sel.value||"lph";sel.innerHTML="";a.sort((x,y)=>String(x.name||"").localeCompare(String(y.name||""))).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=(x.name||x.id)+(x.participationStatus==="active"?"":" — information only");sel.appendChild(o);});if([...sel.options].some(x=>x.value===cur))sel.value=cur;});}catch(_){}}
+function init(){login();register();menu();if($("#logoutBtn")){requireUser();logout();facilities();}submit("#problemForm","#problemStatus","complaints",d=>({facilityId:d.facility_id||"lph",category:d.category,location:d.location||"",description:d.description,contactPreference:d.contact_preference||"Email",status:"submitted"}));submit("#appointmentForm","#appointmentStatus","appointments",d=>({facilityId:d.facility_id||"lph",department:d.department,preferredDate:d.preferred_date,preferredTime:d.preferred_time||"",reason:d.reason||"",status:"requested"}));if($("#profileForm"))profile();if($("#complaintsList"))loadComplaints();if($("#recentRequests"))loadRecent();dateLimits();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
