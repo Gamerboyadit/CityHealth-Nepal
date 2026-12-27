@@ -1,3 +1,3 @@
 /* Public Firebase web configuration. Never place Admin SDK credentials here. */
-window.CITYHEALTH_FIREBASE_CONFIG={apiKey:"AIzaSyCh2hV-qa1HKCjLiqH6TV4_jfN-AohxwA4",authDomain:"cityhealth-nepal.firebaseapp.com",projectId:"cityhealth-nepal",storageBucket:"cityhealth-nepal.firebasestorage.app",messagingSenderId:"898893224266",appId:"1:898893224266:web:6c4f1d31b0a13dcc6f49b3",measurementId:"G-EJG65SEP66"};
+window.CITYHEALTH_FIREBASE_CONFIG={apiKey:"AIzaSyCh2hV-qa1HkCjLiqH6TV4_jfN-AohxwA4",authDomain:"cityhealth-nepal.firebaseapp.com",projectId:"cityhealth-nepal",storageBucket:"cityhealth-nepal.firebasestorage.app",messagingSenderId:"898893224266",appId:"1:898893224266:web:6c4f1d31b0a13dcc6f49b3",measurementId:"G-EJG65SEP66"};
 try{if(window.firebase&&!firebase.apps.length){firebase.initializeApp(window.CITYHEALTH_FIREBASE_CONFIG);window.CITYHEALTH_FIREBASE_READY=true;}}catch(e){console.error("Firebase initialization failed:",e);window.CITYHEALTH_FIREBASE_READY=false;}
