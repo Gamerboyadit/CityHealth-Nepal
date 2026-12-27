@@ -16,7 +16,19 @@ service cloud.firestore {
    allow read: if request.auth != null && resource.data.patientId == request.auth.uid;
    allow update, delete: if false;
   }
-  match /medicineReminders/{reminderId} {\n   allow create: if request.auth != null\n    && request.resource.data.patientId == request.auth.uid\n    && request.resource.data.medicine is string\n    && request.resource.data.date is string\n    && request.resource.data.time is string;\n   allow read, delete: if request.auth != null && resource.data.patientId == request.auth.uid;\n   allow update: if request.auth != null && resource.data.patientId == request.auth.uid && request.resource.data.patientId == request.auth.uid;\n  }\n  match /appointments/{appointmentId} {
+  match /medicineReminders/{reminderId} {\n   allow create: if request.auth != null\n    && request.resource.data.patientId == request.auth.uid\n    && request.resource.data.medicine is string\n    && request.resource.data.date is string\n    && request.resource.data.time is string;\n   allow read, delete: if request.auth != null && resource.data.patientId == request.auth.uid;\n   allow update: if request.auth != null && resource.data.patientId == request.auth.uid && request.resource.data.patientId == request.auth.uid;\n  }\n  match /healthProgrammes/{programmeId} {
+   function isAdmin() { return request.auth != null && request.auth.token.admin == true; }
+   allow read: if resource.data.status == "published" || isAdmin();
+   allow create: if isAdmin()
+    && request.resource.data.status == "published"
+    && request.resource.data.title is string
+    && request.resource.data.title.size() > 0
+    && request.resource.data.title.size() <= 120
+    && request.resource.data.description is string
+    && request.resource.data.description.size() <= 1500;
+   allow update, delete: if isAdmin();
+  }
+  match /appointments/{appointmentId} {
    allow create: if request.auth != null
     && request.resource.data.patientId == request.auth.uid
     && request.resource.data.status == "requested"
