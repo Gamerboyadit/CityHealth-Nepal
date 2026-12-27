@@ -16,7 +16,7 @@ service cloud.firestore {
    allow read: if request.auth != null && resource.data.patientId == request.auth.uid;
    allow update, delete: if false;
   }
-  match /medicineReminders/{reminderId} {\n   allow create: if request.auth != null\n    && request.resource.data.patientId == request.auth.uid\n    && request.resource.data.medicine is string\n    && request.resource.data.date is string\n    && request.resource.data.time is string;\n   allow read, update, delete: if request.auth != null && resource.data.patientId == request.auth.uid;\n  }\n  match /appointments/{appointmentId} {
+  match /medicineReminders/{reminderId} {\n   allow create: if request.auth != null\n    && request.resource.data.patientId == request.auth.uid\n    && request.resource.data.medicine is string\n    && request.resource.data.date is string\n    && request.resource.data.time is string;\n   allow read, delete: if request.auth != null && resource.data.patientId == request.auth.uid;\n   allow update: if request.auth != null && resource.data.patientId == request.auth.uid && request.resource.data.patientId == request.auth.uid;\n  }\n  match /appointments/{appointmentId} {
    allow create: if request.auth != null
     && request.resource.data.patientId == request.auth.uid
     && request.resource.data.status == "requested"
