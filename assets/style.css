@@ -5,3 +5,65 @@
 .vaccine-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.vaccine-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:19px}.vaccine-card h3{font:800 14px Manrope;color:var(--navy);margin:8px 0}.vaccine-card p{font-size:10px;line-height:1.65;color:var(--muted)}.date-pill{display:inline-block;background:#eaf5fc;color:#1769aa;padding:6px 10px;border-radius:20px;font-size:9px;font-weight:800}.info-tag{font-size:9px;color:var(--green);font-weight:800;letter-spacing:.6px}.medicine-note{background:#f1f7fc;border:1px solid #dceaf4;border-radius:10px;padding:16px;margin:14px 0}.medicine-note p{font-size:10px;line-height:1.65;color:var(--muted)}@media(max-width:700px){.vaccine-grid{grid-template-columns:1fr}}
 /* Language switch and extra hospital list */
 .lang-select{margin-left:auto;margin-right:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px;color:var(--text)}.auth-card .lang-select{display:block;margin:0 0 20px auto}.hospital-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.contact-list a{color:var(--blue);font-weight:700}@media(max-width:700px){.hospital-grid{grid-template-columns:1fr}.app-top .lang-select{margin-right:8px}.breadcrumb{display:none}}
+
+/* ===== Vivid theme: delete this block to restore the old look ===== */
+:root{--navy:#0b1f4d;--blue:#1d5cff;--text:#1c2b4a;--muted:#566783;--line:#e3e8f7;--grad:linear-gradient(120deg,#1d5cff,#7b3ff2 55%,#d6247a)}
+body{font-family:"DM Sans","Noto Sans Devanagari",sans-serif;background:radial-gradient(900px 500px at 100% 0,#efe6ff,transparent 70%),radial-gradient(800px 500px at 0 100%,#dcf7f2,transparent 70%),#f7f9ff;background-attachment:fixed}
+.logo-mark,.side-logo .logo-mark{background:var(--grad);color:#fff;box-shadow:0 8px 20px #5b45f055}
+.kicker{font-size:12px;color:#6b35e0}
+.btn{border-radius:999px;font-size:14px;padding:13px 22px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.primary,.primary:hover{background:var(--grad);color:#fff;box-shadow:0 10px 24px #5b45f04d}
+.outline{border:2px solid #cfd8ff}
+/* sign in */
+.auth-brand{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#0b1f4d,#2338b8,#6a27c4,#a81e6b);background-size:300% 300%;animation:flow 14s ease infinite}
+.auth-brand:before,.auth-brand:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(10px);animation:float 9s ease-in-out infinite}
+.auth-brand:before{width:320px;height:320px;right:-90px;top:-70px;background:#2ee6d655}
+.auth-brand:after{width:260px;height:260px;left:-60px;bottom:40px;background:#ff5c9d55;animation-delay:-4s}
+.auth-intro p,.auth-brand .kicker,.auth-footer{color:#e4e9ff}
+.auth-points{font-size:15px}
+.auth-points span{background:#ffffff1a;border:1px solid #ffffff33;border-radius:14px;padding:12px 16px}
+.auth-card{background:#fff;border-radius:24px;padding:34px;box-shadow:0 24px 70px #2a2f8a24;animation:rise .6s both}
+.auth-card h2{font-size:30px}
+.auth-card label,.form-card label{font-size:13px}
+.auth-card input,.form-card input,.form-card select,.form-card textarea{font-size:15px;border:2px solid var(--line);border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:#6b4bff!important;box-shadow:0 0 0 4px #6b4bff26}
+.fineprint,.auth-divider{font-size:12px;color:var(--muted)}
+/* app shell */
+.sidebar{background:linear-gradient(180deg,#0b1f4d,#23176b 60%,#3d1566);overflow-y:auto}
+.nav-link{font-size:14px;border-radius:12px;transition:background .2s,transform .2s}
+.nav-link:hover{transform:translateX(4px)}
+.nav-link.active{background:var(--grad);box-shadow:0 8px 20px #0004}
+.app-top{background:#ffffffcc;backdrop-filter:blur(12px)}
+.breadcrumb,.top-user{font-size:13px}
+.page-heading h1{font-size:36px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.welcome-strip{background:var(--grad);border:0;border-radius:22px;padding:32px;color:#fff;box-shadow:0 18px 40px #5b45f040;animation:rise .6s both}
+.welcome-strip h2{color:#fff;font-size:27px}
+.welcome-strip p{color:#fff;font-size:15px}
+.welcome-icon{color:#fff;font-size:56px;animation:beat 2.4s ease-in-out infinite}
+.urgent-card{background:linear-gradient(100deg,#b4132f,#e0453a);border-radius:18px;box-shadow:0 12px 28px #c9203040}
+.urgent-card b{font-size:16px}.urgent-card p{font-size:13px;color:#fff}
+.section-title h2{font-size:22px}.section-title p{font-size:14px}
+.quick-card{border-radius:18px;padding:22px;box-shadow:0 6px 18px #2a2f8a0f;animation:rise .5s backwards;transition:transform .2s,box-shadow .2s,border-color .2s}
+.quick-card:hover{transform:translateY(-6px);border-color:#8f7bff;box-shadow:0 18px 36px #5b45f033}
+.quick-card:nth-child(2){animation-delay:.06s}.quick-card:nth-child(3){animation-delay:.12s}.quick-card:nth-child(4){animation-delay:.18s}.quick-card:nth-child(5){animation-delay:.24s}.quick-card:nth-child(6){animation-delay:.3s}.quick-card:nth-child(n+7){animation-delay:.36s}
+.quick-icon{width:52px;height:52px;border-radius:16px;font-size:26px;transition:transform .25s}
+.quick-card:hover .quick-icon{transform:rotate(-8deg) scale(1.1)}
+.quick-card b{font-size:15px}.quick-card small{font-size:13px}
+.content-card,.facility-card,.service-info,.vaccine-card{border-radius:18px;box-shadow:0 6px 18px #2a2f8a0f}
+.content-card h3,.service-info h3,.vaccine-card h3{font-size:16px}
+.intro-card,.notice-box,.medicine-note,.emergency-mini{border-radius:16px}
+.intro-card b,.notice-box b,.emergency-mini b,.request-row b{font-size:14px}
+.intro-card p,.notice-box p,.medicine-note p,.service-info p,.vaccine-card p,.facility-main p,.facility-details,.contact-list,.tick-list,.recent-line,.request-row p,.emergency-mini p,.emergency-mini a,.empty-state,.form-status,.muted,.small-link{font-size:13px}
+.card-heading a,.text-action,.service-info a,.request-row small,.status-chip,.info-tag,.date-pill,.verified-label,.app-footer,.facility-select-wrap label{font-size:12px}
+.facility-select-wrap select{font-size:14px;border-radius:12px}
+@keyframes flow{50%{background-position:100% 100%}}
+@keyframes float{50%{transform:translateY(30px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes beat{15%,45%{transform:scale(1.18)}30%,60%{transform:scale(1)}}
+@media(max-width:700px){.auth-card{padding:24px}.page-heading h1{font-size:28px}.welcome-strip{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Opening logo screen: fades out on its own, needs no JavaScript */
+html::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:#fff url("splash.svg") center/280px no-repeat;animation:splash .4s ease .9s forwards}
+@keyframes splash{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html::after{display:none}}
