@@ -95,3 +95,4 @@ html::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;ba
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes tilt{from{opacity:0;transform:translateY(40px) rotate(3deg)}}
 @keyframes focus-in{from{opacity:0;filter:blur(14px)}}
+.req-hide{border:1px solid #cfd8ff;background:#eef1ff;color:#2338b8;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;height:max-content;flex-shrink:0}
