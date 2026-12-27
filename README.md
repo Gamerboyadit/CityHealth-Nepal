@@ -47,6 +47,10 @@ Government resources:
 - Digital Health Platform: https://digitalhealth.mohp.gov.np/digital-health-platform/
 - Electronic Health Records: https://digitalhealth.mohp.gov.np/electronic-health-records-2-0/
 
+## Languages and hospital list
+- Every page has an English / नेपाली switch (`assets/i18n.js`). Add new English text and its Nepali translation there.
+- Nearby hospitals are listed in `assets/hospitals.js`, with a source link for each. All are information-only.
+
 ## Limitations and privacy
 This starter does not connect to hospital staff systems. Complaint records are visible only to the submitting patient; there is no hospital staff inbox. Appointment requests are not sent to hospital schedulers and are not confirmed bookings. No live doctor directory, OPD schedule, bed availability, pharmacy inventory, lab results, prescriptions, payments, ambulance or EHR integration is connected. Lumbini Provincial Hospital is information-only, not a confirmed CityHealth partner.
 
