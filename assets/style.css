@@ -63,17 +63,27 @@ input:focus,select:focus,textarea:focus{border-color:#6b4bff!important;box-shado
 @keyframes beat{15%,45%{transform:scale(1.18)}30%,60%{transform:scale(1)}}
 @media(max-width:700px){.auth-card{padding:24px}.page-heading h1{font-size:28px}.welcome-strip{padding:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-/* Opening logo screen: fades out on its own, needs no JavaScript */
-html::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:#fff url("splash.svg") center/280px no-repeat;animation:splash .4s ease .9s forwards}
-@keyframes splash{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){html::after{display:none}}
+/* Opening screen: spinning 3D logo, CSS only */
+.intro3d{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle,#2b2a86,#0b1f4d 70%);color:#fff;animation:intro-out .4s ease 1.8s forwards}
+.intro-stage{position:relative;width:200px;height:200px;display:grid;place-items:center;perspective:700px;transform-style:preserve-3d}
+.cube{position:relative;width:120px;height:120px;transform-style:preserve-3d;animation:spin3d 1.8s cubic-bezier(.45,.1,.35,1) both}
+.cube img{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(calc(var(--z)*2px));filter:brightness(.6)}
+.cube img:first-child,.cube img:last-child{filter:none}
+.cube img:first-child{transform:translateZ(-12px) rotateY(180deg)}
+.ring{position:absolute;inset:0;border:3px solid transparent;border-top-color:#2ee6d6;border-bottom-color:#ff5c9d;border-radius:50%;animation:orbit 1.6s linear infinite}
+.ring.two{inset:14px;animation-direction:reverse;animation-duration:2.1s}
+.intro3d b{font:800 26px Manrope,"Noto Sans Devanagari",sans-serif;animation:rise .7s .3s both}
+@keyframes spin3d{from{transform:rotateX(-20deg) rotateY(0) scale(.4)}to{transform:rotateX(0) rotateY(720deg) scale(1)}}
+@keyframes orbit{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes intro-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro3d{display:none}}
 /* Delete button on requests */
 .req-del{border:1px solid #f2c4c4;background:#fff1f1;color:#b4132f;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;height:max-content;flex-shrink:0}
 .req-del:hover{background:#b4132f;color:#fff}.req-del:disabled{opacity:.5}
 .recent-line{align-items:center;gap:10px}.recent-line b{margin-right:auto;text-align:left}.request-row>div{margin-right:auto}
 /* A different entrance for each page; starts as the logo screen fades */
 .main-area{overflow-x:clip}
-.page-content,.auth-card{animation:var(--enter,rise) .7s cubic-bezier(.2,.8,.2,1) .9s backwards}
+.page-content,.auth-card{animation:var(--enter,rise) .7s cubic-bezier(.2,.8,.2,1) 1.8s backwards}
 [data-page=register]{--enter:from-right}
 [data-page=problem]{--enter:from-left}
 [data-page=appointments]{--enter:from-right}
